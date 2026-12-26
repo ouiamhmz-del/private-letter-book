@@ -25,15 +25,22 @@ Deno.serve(async (req) => {
     const { data, error } = await supabase.from("book_content").select("pages").eq("id", 1).single();
     if (error) throw error;
     return new Response(JSON.stringify({ pages: data.pages }), { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json", ...corsHeaders } });
- } catch (error) {
-  console.error("BOOK LOADING ERROR:", error);
+} catch (error) {
+  console.error("BOOK ERROR:", error);
 
   return new Response(
-    JSON.stringify({ error: "The book could not be loaded." }),
+    JSON.stringify({
+      error: String(error)
+    }),
     {
       status: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" }
+      headers: {
+        ...corsHeaders,
+        "Content-Type": "application/json"
+      }
     }
+  );
+}
   );
 }
 });
