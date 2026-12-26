@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A letter for you</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&display=swap');
+:root{--paper:#f8f0e2;--ink:#49372d;--red:#9f2528}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 30%,#fbf2e5,#dfceb5);color:var(--ink);font-family:'Cormorant Garamond',serif}
+.hidden{display:none!important}.screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.intro{text-align:center;width:100%;max-width:650px}.kicker{font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:#8a7160}
+h1{font-size:clamp(34px,6vw,54px);font-weight:500;margin:12px 0}.script{font:clamp(36px,6vw,54px) 'Great Vibes',cursive;color:var(--red)}
+.envelope-wrap{position:relative;width:min(440px,86vw);height:280px;margin:38px auto 25px;filter:drop-shadow(0 18px 20px #5b3e3028)}
+.envelope{position:absolute;inset:0;background:#ead9bd;border:1px solid #d2b995;border-radius:5px}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49.7%,#d9c4a4 50%,transparent 50.5%),linear-gradient(35deg,transparent 49.7%,#d9c4a4 50%,transparent 50.5%)}
+.flap{position:absolute;inset:0 0 auto;height:62%;background:linear-gradient(145deg,#f0e2ca,#ddc7a6);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1s;z-index:2}
+.to-line{position:absolute;top:42%;left:0;right:0;text-align:center;font-size:28px;font-style:italic;color:#775e4d;z-index:3}.to-line small{display:block;font:12px Arial;letter-spacing:.2em;text-transform:uppercase}
+.seal{position:absolute;z-index:4;left:50%;top:59%;transform:translate(-50%,-50%);width:76px;height:76px;border:0;border-radius:50%;background:radial-gradient(circle at 35% 28%,#c64b46,#a5282b 48%,#74191e);color:#f8e8d0;font-size:30px;cursor:pointer;box-shadow:0 4px 8px #4a171744,inset 0 2px 5px #f7aaa45c}
+.seal:after{content:"";position:absolute;inset:7px;border:1px solid #e8b4a0;border-radius:50%}
+.opening .flap{transform:rotateX(180deg)}.opening .seal{opacity:0}
+.hint{font-style:italic;color:#846f5e}
+.gate{max-width:420px;width:100%;padding:26px;background:#f4ead8;border:1px solid #d9c6a9;border-radius:12px;text-align:center;box-shadow:0 12px 30px #4b302522}
+.gate input{width:100%;padding:12px;border:1px solid #c9b393;border-radius:7px;background:#fffaf1;font-size:17px;margin:10px 0;color:#49372d}
+.action{border:1px solid #9c7d61;background:#f7efdf;color:#604b3b;padding:10px 18px;border-radius:25px;font:17px 'Cormorant Garamond',serif;cursor:pointer}
+.book-screen{display:block;text-align:center;padding:30px 14px}.book-shell{max-width:1000px;margin:auto}.book-top{margin:8px 0 20px}
+.spread{display:grid;grid-template-columns:1fr 1fr;max-width:900px;margin:auto;filter:drop-shadow(0 16px 20px #4b30252b)}
+.page{background:linear-gradient(90deg,#eee2cd,#fbf5e9 8%,#f8f0e1 95%,#e9dcc6);padding:clamp(20px,4vw,44px);min-height:480px;position:relative;text-align:left;border:1px solid #e0d1b8;overflow:hidden}
+.page:first-child{border-radius:7px 0 0 7px;box-shadow:inset -12px 0 18px -18px #6b4d37}.page:last-child{border-radius:0 7px 7px 0;box-shadow:inset 12px 0 18px -18px #6b4d37}
+.page h2{font-size:27px;font-weight:500;margin:0 0 15px}.page-text{font-size:20px;line-height:1.7;white-space:pre-wrap}.page-text p{margin:0 0 var(--para-gap,16px)}.page img{display:block;max-width:100%;max-height:250px;object-fit:contain;margin:15px auto;border-radius:3px}
+.page-num{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:13px;color:#a18b73}
+.controls{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;margin:20px auto 12px}
+.status{font-size:14px;color:#927d68;font-style:italic;margin:8px}
+@media(max-width:650px){.spread{grid-template-columns:1fr;gap:10px}.page{min-height:330px;border-radius:7px!important}.page img{max-height:180px}}
+</style></head><body>
+<section class="screen" id="intro"><div class="intro">
+<div class="kicker">A little something, made with care</div><h1>There is a letter for you</h1><div class="script">Just for you</div>
+<div class="envelope-wrap" id="envelope"><div class="envelope"><div class="flap"></div><div class="to-line"><small>To</small>Someone special</div><button class="seal" id="openBtn">♥</button></div></div>
+<div class="hint">Touch the little red seal to open</div></div></section>
+<section class="screen hidden" id="passwordScreen"><div class="gate">
+<div class="kicker">A little secret</div><div class="script">Just between us</div>
+<h2>Enter the password</h2><form id="passwordForm"><input id="readerPassword" type="password" autocomplete="current-password" placeholder="Password" required><button class="action" type="submit">Open the letter</button></form>
+<p class="status" id="gateStatus">This little book is private.</p>
+</div></section>
+<section class="book-screen hidden" id="bookScreen"><div class="book-shell">
+<div class="book-top"><div class="kicker">A collection of little moments</div><div class="script">Our little book</div></div>
+<div class="spread" id="spread"></div><div class="controls"><button class="action" id="prevBtn">← Previous</button><span id="counter"></span><button class="action" id="nextBtn">Next →</button></div>
+</div></section>
+<script>
+const SUPABASE_URL='PASTE_YOUR_SUPABASE_PROJECT_URL';
+const SUPABASE_ANON_KEY='PASTE_YOUR_SUPABASE_ANON_KEY';
+let pages=[], spreadIndex=0;
+const $=id=>document.getElementById(id);
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function pageStyle(p){const s={font:"'Cormorant Garamond',serif",size:'20',line:'1.7',para:'16',align:'left',...(p.style||{})};return `font-family:${s.font};font-size:${s.size}px;line-height:${s.line};text-align:${s.align};--para-gap:${s.para}px`}
+function render(){
+ const spread=$('spread');spread.innerHTML='';const start=spreadIndex*2;
+ for(let i=start;i<Math.min(start+2,pages.length);i++){
+  const p=pages[i]||{},article=document.createElement('article');article.className='page';
+  const paragraphs=String(p.text||'').split(/\n{2,}/).map(x=>`<p>${escapeHTML(x).replace(/\n/g,'<br>')}</p>`).join('');
+  article.innerHTML=`<h2>${escapeHTML(p.title)}</h2><div class="page-text" style="${pageStyle(p)}">${paragraphs}</div>${(p.images||[]).map(src=>`<img src="${src}" alt="Memory photo">`).join('')}<div class="page-num">${i+1}</div>`;
+  spread.appendChild(article);
+ }
+ $('counter').textContent=`Pages ${start+1}–${Math.min(start+2,pages.length)} of ${pages.length}`;
+ $('prevBtn').disabled=spreadIndex===0;$('nextBtn').disabled=start+2>=pages.length;
+}
+$('openBtn').onclick=()=>{$('envelope').classList.add('opening');setTimeout(()=>{$('intro').classList.add('hidden');$('passwordScreen').classList.remove('hidden')},950)};
+$('passwordForm').onsubmit=async e=>{
+ e.preventDefault();const status=$('gateStatus');status.textContent='Checking…';
+ try{
+  const response=await fetch(SUPABASE_URL+'/functions/v1/read-book',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY},body:JSON.stringify({password:$('readerPassword').value})});
+  const result=await response.json();if(!response.ok)throw new Error(result.error||'Incorrect password.');
+  pages=result.pages||[];if(!pages.length)throw new Error('The book is not ready yet.');
+  $('passwordScreen').classList.add('hidden');$('bookScreen').classList.remove('hidden');render();
+ }catch(err){status.textContent=err.message||'Could not open the book.'}
+};
+$('prevBtn').onclick=()=>{if(spreadIndex>0){spreadIndex--;render()}};
+$('nextBtn').onclick=()=>{if((spreadIndex+1)*2<pages.length){spreadIndex++;render()}};
+</script></body></html>
