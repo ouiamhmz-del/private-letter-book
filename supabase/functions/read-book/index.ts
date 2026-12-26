@@ -13,7 +13,7 @@ Deno.serve(async (req) => {
   try {
     const { password } = await req.json();
     const expected = Deno.env.get("READER_PASSWORD");
-    if (!expected || typeof password !== "string" || password.length > 200 || password !== expected) {
+    if (!expected || typeof password !== "string" || password.length > 200 || password.trim() !== expected.trim()) {
       return new Response(JSON.stringify({ error: "Incorrect password." }), { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
 
