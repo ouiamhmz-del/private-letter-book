@@ -19,7 +19,7 @@ Deno.serve(async (req) => {
 
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+      JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS")!)["default"],
       { auth: { persistSession: false } }
     );
     const { data, error } = await supabase.from("book_content").select("pages").eq("id", 1).single();
